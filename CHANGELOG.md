@@ -1,40 +1,55 @@
 # Changelog
 
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format, [Semantic Versioning](https://semver.org/).
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** Requires Flarum 2.0 and PHP 8.2.
+- **Breaking:** `postedOn` and `postedOnMeta` are `null` when the author hides their platform. Before, only the frontend hid them.
+- **Breaking:** `disclosePostedOn` is only visible to the user.
+- **Breaking:** `postedOnMeta` of new posts has no `client.type`, `client.family` or `bot`.
+- The `posted_on` column holds the operating system only. The display setting is applied in the frontend.
+- Client hints are requested on forum pages only.
+
+### Removed
+
+- **Breaking:** The "Don't capture for guests" setting. Guests cannot create posts in Flarum 2.0.
+
+### Fixed
+
+- Editing a post replaced its platform with the editor's.
+- Posts made with 0.x showed a globe instead of their operating system icon.
+- The tooltip showed the operating system, browser and device on one line.
 
 ## [2.0.0-beta.2] - 2026-05-09
 
 ### Added
 
-- User-Agent Client Hints support. New middleware advertises `Accept-CH` and `Critical-CH` on forum and api responses so Chromium browsers attach `Sec-CH-UA-Platform-Version` and friends to subsequent requests.
-- `posted_on_meta` JSON column on posts. Stores a structured snapshot (OS name/version/family, browser name/version, device type/brand/model, bot flag) used by the frontend for icons and a multi-line tooltip.
-- Admin settings:
-  - `display_mode`: `os_only` (e.g. "Windows 11") or `os_browser` (e.g. "Windows 11 · Chrome 121").
-  - `skip_guests`: drops platform metadata for guest posts.
-- `matomo/device-detector` dependency replaces the hand-rolled regex sniffer.
-- Unit tests covering Win 10/11 disambiguation, Mac UA freeze, Firefox without Client Hints, iPhone, Android, and bot detection.
+- Browser and device, shown in a tooltip.
+- User-Agent Client Hints, to tell Windows 11 from Windows 10 and to get the real macOS version.
+- The `postedOnMeta` attribute.
+- Settings for what to show next to posts and for skipping guests.
 
 ### Changed
 
-- OS detection rewritten. Windows 10 and Windows 11 are now distinguished correctly; macOS reports the real version when Client Hints are present.
-- Frontend tooltip shows OS, browser, and device on separate lines instead of a single sentence.
-- Icons are now picked from the resolved OS / browser family rather than a `startsWith` of the rendered string.
+- Detection uses `matomo/device-detector`.
 
 ### Fixed
 
-- Windows 11 was reported as Windows 10 because Microsoft froze the User-Agent at `Windows NT 10.0`. With Client Hints we now read `Sec-CH-UA-Platform-Version` directly.
-- macOS was reported as 10.15 since macOS 11 because Apple froze the UA. Same fix via Client Hints.
-- Firefox / Safari / Tor users no longer get a guessed OS version. The frontend shows "Windows" or "macOS" with no version, which is the honest answer when the browser doesn't ship UA-CH.
+- Windows 11 was shown as Windows 10, and macOS 11 and later as 10.15.
+- Windows and macOS versions are no longer guessed when the browser does not send client hints.
 - Bots are no longer recorded.
-
-### Notes
-
-- Posts authored before this version keep their existing `posted_on` string and render unchanged. Only posts created after upgrade get the rich metadata.
-- The first POST after install may still miss the platform version because the browser hasn't yet seen the `Accept-CH` header for the origin. After one page load the browser caches the policy and subsequent posts include the version.
 
 ## [2.0.0-beta.1] - 2026-02-24
 
-- First Flarum 2.x compatible release.
+### Changed
 
-[2.0.0-beta.2]: https://github.com/datlechin/flarum-posted-on/releases/tag/v2.0.0-beta.2
-[2.0.0-beta.1]: https://github.com/datlechin/flarum-posted-on/releases/tag/v2.0.0-beta.1
+- Requires Flarum 2.0.
+
+[Unreleased]: https://github.com/datlechin/flarum-posted-on/compare/v2.0.0-beta.2...HEAD
+[2.0.0-beta.2]: https://github.com/datlechin/flarum-posted-on/compare/v2.0.0-beta.1...v2.0.0-beta.2
+[2.0.0-beta.1]: https://github.com/datlechin/flarum-posted-on/compare/v0.2.1...v2.0.0-beta.1
