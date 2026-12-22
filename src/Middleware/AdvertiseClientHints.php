@@ -17,20 +17,8 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * Tells Chromium-based browsers we'd like to receive User-Agent Client Hints
- * on subsequent requests. Without this header browsers don't volunteer the
- * platform version and we can't tell Windows 11 from Windows 10 (both report
- * `Windows NT 10.0` in the legacy User-Agent).
- *
- * `Critical-CH` makes the platform version specifically a "we'll resend
- * immediately" hint, so the very first POST after a fresh page load already
- * carries it. Otherwise the browser would only attach hints starting from
- * the second request, and a user who reloads then immediately posts would
- * get a hint-less submission.
- *
- * Firefox and Safari ignore these headers on purpose. That's fine — the
- * listener falls back to OS-only resolution and writes "Windows" without a
- * version rather than guessing.
+ * Asks Chromium browsers for User-Agent Client Hints, which tell Windows 11 from Windows 10.
+ * Critical-CH makes the browser retry the page load with the platform version.
  */
 class AdvertiseClientHints implements MiddlewareInterface
 {

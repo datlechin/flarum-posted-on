@@ -7,3 +7,6 @@ parameters:
     - extend.php
     - src
   databaseMigrationsPath: ['migrations']
+  ignoreErrors:
+    # A column this extension adds to a core table.
+    - '#Access to an undefined property Flarum\\Post\\(Comment)?Post::\$posted_on#'

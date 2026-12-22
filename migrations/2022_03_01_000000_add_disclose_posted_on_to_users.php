@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Database\Schema\Blueprint;
-
 use Illuminate\Database\Schema\Builder;
 
 return [
@@ -14,5 +13,5 @@ return [
         $schema->table('users', function (Blueprint $table) {
             $table->dropColumn('disclose_posted_on');
         });
-    }
+    },
 ];
