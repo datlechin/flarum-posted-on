@@ -11,56 +11,62 @@
 
 namespace Datlechin\PostedOn;
 
-use Datlechin\PostedOn\Listeners\SavePostedOnToPost;
-use Datlechin\PostedOn\Middleware\AdvertiseClientHints;
+use Flarum\Api\Context;
+use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\PostResource;
 use Flarum\Api\Resource\UserResource;
 use Flarum\Api\Schema;
 use Flarum\Extend;
-use Flarum\Post\Event\Saving as PostSaving;
+use Flarum\Post\CommentPost;
 use Flarum\Post\Post;
 use Flarum\User\User;
 
 return [
     (new Extend\Frontend('forum'))
-        ->js(__DIR__ . '/js/dist/forum.js')
-        ->css(__DIR__ . '/less/forum.less'),
+        ->js(__DIR__.'/js/dist/forum.js')
+        ->css(__DIR__.'/less/forum.less'),
 
     (new Extend\Frontend('admin'))
-        ->js(__DIR__ . '/js/dist/admin.js'),
+        ->js(__DIR__.'/js/dist/admin.js'),
 
-    new Extend\Locales(__DIR__ . '/locale'),
+    new Extend\Locales(__DIR__.'/locale'),
 
     (new Extend\Model(Post::class))
         ->cast('posted_on_meta', 'array'),
 
+    (new Extend\Model(User::class))
+        ->cast('disclose_posted_on', 'boolean')
+        ->default('disclose_posted_on', true),
+
     (new Extend\Middleware('forum'))
-        ->add(AdvertiseClientHints::class),
-
-    (new Extend\Middleware('api'))
-        ->add(AdvertiseClientHints::class),
-
-    (new Extend\Event())
-        ->listen(PostSaving::class, SavePostedOnToPost::class),
+        ->add(Middleware\AdvertiseClientHints::class),
 
     (new Extend\Settings())
         ->default('datlechin-posted-on.display_mode', 'os_only')
-        ->default('datlechin-posted-on.skip_guests', false)
         ->serializeToForum('postedOnDisplayMode', 'datlechin-posted-on.display_mode'),
 
     (new Extend\ApiResource(PostResource::class))
-        ->fields(fn () => [
-            Schema\Str::make('postedOn')
-                ->get(fn (Post $post) => $post->posted_on),
-            Schema\Arr::make('postedOnMeta')
-                ->get(fn (Post $post) => $post->posted_on_meta),
-        ]),
+        ->endpoint('create', fn (Endpoint\Create $endpoint) => $endpoint->after(Api\RecordPlatform::class))
+        ->fields(function () {
+            $whenDisclosed = new Api\WhenDisclosed();
+
+            return [
+                Schema\Str::make('postedOn')
+                    ->nullable()
+                    ->visible(fn (Post $post) => $post instanceof CommentPost)
+                    ->get(fn (Post $post) => $whenDisclosed($post, fn (Post $post) => $post->posted_on)),
+                Schema\Arr::make('postedOnMeta')
+                    ->nullable()
+                    ->visible(fn (Post $post) => $post instanceof CommentPost)
+                    ->get(fn (Post $post) => $whenDisclosed($post, fn (Post $post) => $post->posted_on_meta)),
+            ];
+        }),
 
     (new Extend\ApiResource(UserResource::class))
         ->fields(fn () => [
             Schema\Boolean::make('disclosePostedOn')
-                ->get(fn (User $user) => (bool) $user->disclose_posted_on)
-                ->writable()
-                ->set(fn (User $user, bool $value) => $user->disclose_posted_on = $value),
+                ->property('disclose_posted_on')
+                ->visible(fn (User $user, Context $context) => $context->getActor()->id === $user->id)
+                ->writable(fn (User $user, Context $context) => $context->getActor()->id === $user->id),
         ]),
 ];
