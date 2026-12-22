@@ -1,110 +1,110 @@
 {
-    "name": "datlechin/flarum-posted-on",
-    "description": "Show the operating system, browser and device a post was made from.",
-    "keywords": [
-        "flarum",
-        "flarum-extension",
-        "operating system",
-        "device",
-        "user agent"
-    ],
-    "type": "flarum-extension",
-    "license": "MIT",
-    "support": {
-        "issues": "https://github.com/datlechin/flarum-posted-on/issues",
-        "source": "https://github.com/datlechin/flarum-posted-on",
-        "forum": "https://discuss.flarum.org/d/30067"
+  "name": "datlechin/flarum-posted-on",
+  "description": "Show the operating system, browser and device a post was made from.",
+  "keywords": [
+    "flarum",
+    "flarum-extension",
+    "operating system",
+    "device",
+    "user agent"
+  ],
+  "type": "flarum-extension",
+  "license": "MIT",
+  "support": {
+    "issues": "https://github.com/datlechin/flarum-posted-on/issues",
+    "source": "https://github.com/datlechin/flarum-posted-on",
+    "forum": "https://discuss.flarum.org/d/30067"
+  },
+  "homepage": "https://nqd.vn",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/datlechin"
     },
-    "homepage": "https://nqd.vn",
-    "funding": [
-        {
-            "type": "github",
-            "url": "https://github.com/sponsors/datlechin"
-        },
-        {
-            "type": "other",
-            "url": "https://buymeacoffee.com/ngoquocdat"
-        }
-    ],
-    "require": {
-        "php": "^8.2",
-        "flarum/core": "^2.0.0",
-        "matomo/device-detector": "^6.5"
-    },
-    "authors": [
-        {
-            "name": "Ngo Quoc Dat",
-            "email": "datlechin@gmail.com",
-            "role": "Developer"
-        }
-    ],
-    "autoload": {
-        "psr-4": {
-            "Datlechin\\PostedOn\\": "src/"
-        }
-    },
-    "extra": {
-        "flarum-extension": {
-            "title": "Posted On",
-            "category": "feature",
-            "icon": {
-                "name": "fas fa-window-restore",
-                "color": "#fff",
-                "backgroundColor": "#D3241C"
-            }
-        },
-        "flarum-cli": {
-            "modules": {
-                "admin": true,
-                "forum": true,
-                "js": true,
-                "jsCommon": false,
-                "css": true,
-                "locale": true,
-                "gitConf": true,
-                "githubActions": true,
-                "prettier": true,
-                "typescript": true,
-                "bundlewatch": false,
-                "frontendTesting": false,
-                "backendTesting": true,
-                "phpstan": true,
-                "editorConfig": true,
-                "styleci": true
-            }
-        }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
-    "autoload-dev": {
-        "psr-4": {
-            "Datlechin\\PostedOn\\Tests\\": "tests/"
-        }
-    },
-    "scripts": {
-        "test": [
-            "@test:unit",
-            "@test:integration"
-        ],
-        "test:unit": "phpunit -c tests/phpunit.unit.xml",
-        "test:integration": "phpunit -c tests/phpunit.integration.xml",
-        "test:setup": "@php tests/integration/setup.php",
-        "analyse:phpstan": [
-            "@php tests/phpstan-setup.php",
-            "phpstan analyse"
-        ],
-        "clear-cache:phpstan": "phpstan clear-result-cache"
-    },
-    "scripts-descriptions": {
-        "test": "Runs all tests.",
-        "test:unit": "Runs all unit tests.",
-        "test:integration": "Runs all integration tests.",
-        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
-        "analyse:phpstan": "Run static analysis"
-    },
-    "require-dev": {
-        "flarum/testing": "^2.0",
-        "flarum/phpstan": "^2.0",
-        "laravel/pint": "^1.18"
+    {
+      "type": "other",
+      "url": "https://buymeacoffee.com/ngoquocdat"
     }
+  ],
+  "require": {
+    "php": "^8.2",
+    "flarum/core": "2.0.2",
+    "matomo/device-detector": "^6.5"
+  },
+  "authors": [
+    {
+      "name": "Ngo Quoc Dat",
+      "email": "datlechin@gmail.com",
+      "role": "Developer"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Datlechin\\PostedOn\\": "src/"
+    }
+  },
+  "extra": {
+    "flarum-extension": {
+      "title": "Posted On",
+      "category": "feature",
+      "icon": {
+        "name": "fas fa-window-restore",
+        "color": "#fff",
+        "backgroundColor": "#D3241C"
+      }
+    },
+    "flarum-cli": {
+      "modules": {
+        "admin": true,
+        "forum": true,
+        "js": true,
+        "jsCommon": false,
+        "css": true,
+        "locale": true,
+        "gitConf": true,
+        "githubActions": true,
+        "prettier": true,
+        "typescript": true,
+        "bundlewatch": false,
+        "frontendTesting": false,
+        "backendTesting": true,
+        "phpstan": true,
+        "editorConfig": true,
+        "styleci": true
+      }
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "autoload-dev": {
+    "psr-4": {
+      "Datlechin\\PostedOn\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": [
+      "@test:unit",
+      "@test:integration"
+    ],
+    "test:unit": "phpunit -c tests/phpunit.unit.xml",
+    "test:integration": "phpunit -c tests/phpunit.integration.xml",
+    "test:setup": "@php tests/integration/setup.php",
+    "analyse:phpstan": [
+      "@php tests/phpstan-setup.php",
+      "phpstan analyse"
+    ],
+    "clear-cache:phpstan": "phpstan clear-result-cache"
+  },
+  "scripts-descriptions": {
+    "test": "Runs all tests.",
+    "test:unit": "Runs all unit tests.",
+    "test:integration": "Runs all integration tests.",
+    "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+    "analyse:phpstan": "Run static analysis"
+  },
+  "require-dev": {
+    "flarum/testing": "^2.0",
+    "flarum/phpstan": "^2.0",
+    "laravel/pint": "^1.18"
+  }
 }
