@@ -36,6 +36,10 @@ php flarum cache:clear
 | --- | --- | --- |
 | Show next to posts | Operating system | The operating system, or the operating system and browser. |
 
+## Sponsors
+
+If this extension is useful to you, you can sponsor the work via [GitHub Sponsors](https://github.com/sponsors/datlechin) or [Buy Me a Coffee](https://buymeacoffee.com/ngoquocdat).
+
 ## Links
 
 - [Packagist](https://packagist.org/packages/datlechin/flarum-posted-on)
