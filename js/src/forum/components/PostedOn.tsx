@@ -30,6 +30,7 @@ const OS_ICONS: Record<string, string> = {
   'GNU/Linux': 'fab fa-linux',
   'Chrome OS': 'fab fa-chrome',
   BlackBerry: 'fab fa-blackberry',
+  Mobile: 'fas fa-mobile-screen-button',
 };
 
 function withVersion(name: string, version: string | null): string {
